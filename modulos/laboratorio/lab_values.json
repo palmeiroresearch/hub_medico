@@ -1,0 +1,122 @@
+{
+  "hemoglobina": {
+    "unit": "g/dL",
+    "neonatos": {"min": 14.0, "max": 24.0},
+    "lactante_menor": {"min": 9.5, "max": 13.5},
+    "lactante_mayor": {"min": 11.0, "max": 14.0},
+    "preescolares": {"min": 11.5, "max": 14.5},
+    "escolares": {"min": 12.0, "max": 15.0},
+    "adolescente_m": {"min": 13.0, "max": 16.5},
+    "adolescente_f": {"min": 12.0, "max": 15.0},
+    "adulto_m": {"min": 13.5, "max": 17.5},
+    "adulto_f": {"min": 12.0, "max": 16.0}
+  },
+  "hematocrito": {
+    "unit": "%",
+    "neonatos": {"min": 42, "max": 68},
+    "lactante_menor": {"min": 28, "max": 42},
+    "lactante_mayor": {"min": 33, "max": 42},
+    "preescolares": {"min": 34, "max": 43},
+    "escolares": {"min": 36, "max": 45},
+    "adolescente_m": {"min": 39, "max": 49},
+    "adolescente_f": {"min": 36, "max": 45},
+    "adulto_m": {"min": 41, "max": 53},
+    "adulto_f": {"min": 36, "max": 48}
+  },
+  "leucocitos": {
+    "unit": "células/mm³",
+    "neonatos": {"min": 9000, "max": 30000},
+    "lactante_menor": {"min": 5000, "max": 19500},
+    "lactante_mayor": {"min": 6000, "max": 17500},
+    "preescolares": {"min": 5500, "max": 15500},
+    "escolares": {"min": 4500, "max": 13500},
+    "adolescente_m": {"min": 4500, "max": 11000},
+    "adolescente_f": {"min": 4500, "max": 11000},
+    "adulto_m": {"min": 4500, "max": 11000},
+    "adulto_f": {"min": 4500, "max": 11000}
+  },
+  "neutrofilos": {
+    "unit": "%",
+    "neonatos": {"min": 40, "max": 80},
+    "lactante_menor": {"min": 20, "max": 40},
+    "lactante_mayor": {"min": 25, "max": 45},
+    "preescolares": {"min": 30, "max": 60},
+    "escolares": {"min": 35, "max": 65},
+    "adolescente_m": {"min": 40, "max": 70},
+    "adolescente_f": {"min": 40, "max": 70},
+    "adulto_m": {"min": 40, "max": 70},
+    "adulto_f": {"min": 40, "max": 70}
+  },
+  "linfocitos": {
+    "unit": "%",
+    "neonatos": {"min": 20, "max": 50},
+    "lactante_menor": {"min": 45, "max": 75},
+    "lactante_mayor": {"min": 45, "max": 70},
+    "preescolares": {"min": 35, "max": 65},
+    "escolares": {"min": 30, "max": 55},
+    "adolescente_m": {"min": 20, "max": 45},
+    "adolescente_f": {"min": 20, "max": 45},
+    "adulto_m": {"min": 20, "max": 40},
+    "adulto_f": {"min": 20, "max": 40}
+  },
+  "monocitos": {
+    "unit": "%",
+    "neonatos": {"min": 3, "max": 10},
+    "lactante_menor": {"min": 3, "max": 10},
+    "lactante_mayor": {"min": 3, "max": 10},
+    "preescolares": {"min": 2, "max": 10},
+    "escolares": {"min": 2, "max": 10},
+    "adolescente_m": {"min": 2, "max": 10},
+    "adolescente_f": {"min": 2, "max": 10},
+    "adulto_m": {"min": 2, "max": 10},
+    "adulto_f": {"min": 2, "max": 10}
+  },
+  "eosinofilos": {
+    "unit": "%",
+    "neonatos": {"min": 0, "max": 6},
+    "lactante_menor": {"min": 0, "max": 8},
+    "lactante_mayor": {"min": 0, "max": 8},
+    "preescolares": {"min": 0, "max": 6},
+    "escolares": {"min": 0, "max": 6},
+    "adolescente_m": {"min": 0, "max": 5},
+    "adolescente_f": {"min": 0, "max": 5},
+    "adulto_m": {"min": 0, "max": 5},
+    "adulto_f": {"min": 0, "max": 5}
+  },
+  "basofilos": {
+    "unit": "%",
+    "neonatos": {"min": 0, "max": 2},
+    "lactante_menor": {"min": 0, "max": 2},
+    "lactante_mayor": {"min": 0, "max": 2},
+    "preescolares": {"min": 0, "max": 2},
+    "escolares": {"min": 0, "max": 2},
+    "adolescente_m": {"min": 0, "max": 2},
+    "adolescente_f": {"min": 0, "max": 2},
+    "adulto_m": {"min": 0, "max": 2},
+    "adulto_f": {"min": 0, "max": 2}
+  },
+  "plaquetas": {
+    "unit": "células/mm³",
+    "neonatos": {"min": 150000, "max": 450000},
+    "lactante_menor": {"min": 150000, "max": 450000},
+    "lactante_mayor": {"min": 150000, "max": 450000},
+    "preescolares": {"min": 150000, "max": 450000},
+    "escolares": {"min": 150000, "max": 450000},
+    "adolescente_m": {"min": 150000, "max": 400000},
+    "adolescente_f": {"min": 150000, "max": 400000},
+    "adulto_m": {"min": 150000, "max": 400000},
+    "adulto_f": {"min": 150000, "max": 400000}
+  },
+  "vsg": {
+    "unit": "mm/h",
+    "neonatos": {"min": 0, "max": 2},
+    "lactante_menor": {"min": 0, "max": 10},
+    "lactante_mayor": {"min": 0, "max": 10},
+    "preescolares": {"min": 0, "max": 10},
+    "escolares": {"min": 0, "max": 10},
+    "adolescente_m": {"min": 0, "max": 15},
+    "adolescente_f": {"min": 0, "max": 20},
+    "adulto_m": {"min": 0, "max": 15},
+    "adulto_f": {"min": 0, "max": 20}
+  }
+}

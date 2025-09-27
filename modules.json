@@ -1,0 +1,91 @@
+{
+  "modules": [
+    {
+      "id": "laboratorio",
+      "name": "Interpretador de Laboratorio",
+      "description": "Análisis automático de hemograma completo con diferencial",
+      "icon": "🔬",
+      "color": "#667eea",
+      "path": "./modulos/laboratorio/index.html",
+      "category": "diagnostico",
+      "tags": ["hemograma", "laboratorio", "pediatría", "diagnóstico"]
+    },
+    {
+      "id": "dosis-pediatricas",
+      "name": "Calculadora de Dosis Pediátricas",
+      "description": "Cálculo de dosis de medicamentos según peso del paciente",
+      "icon": "💊",
+      "color": "#764ba2",
+      "path": "./modulos/dosis-pediatricas/index.html",
+      "category": "tratamiento",
+      "tags": ["pediatría", "medicamentos", "dosis", "farmacología"]
+    },
+    {
+      "id": "imc-pediatrico",
+      "name": "IMC y Percentiles Pediátricos",
+      "description": "Cálculo de IMC y valoración nutricional según edad",
+      "icon": "📊",
+      "color": "#48bb78",
+      "path": "./modulos/imc-pediatrico/index.html",
+      "category": "valoracion",
+      "tags": ["nutrición", "crecimiento", "pediatría", "percentiles"]
+    },
+    {
+      "id": "escala-glasgow",
+      "name": "Escala de Glasgow",
+      "description": "Evaluación del nivel de consciencia pediátrico y adulto",
+      "icon": "🧠",
+      "color": "#ed8936",
+      "path": "./modulos/escala-glasgow/index.html",
+      "category": "valoracion",
+      "tags": ["neurología", "emergencias", "consciencia", "trauma"]
+    },
+    {
+      "id": "apgar",
+      "name": "Score de APGAR",
+      "description": "Evaluación rápida del recién nacido al nacer",
+      "icon": "👶",
+      "color": "#e53e3e",
+      "path": "./modulos/apgar/index.html",
+      "category": "neonatologia",
+      "tags": ["neonatología", "recién nacido", "parto"]
+    },
+    {
+      "id": "reanimacion-pediatrica",
+      "name": "Dosis de Reanimación Pediátrica",
+      "description": "Cálculo rápido de dosis de emergencia según peso",
+      "icon": "🚨",
+      "color": "#f56565",
+      "path": "./modulos/reanimacion-pediatrica/index.html",
+      "category": "emergencias",
+      "tags": ["emergencias", "reanimación", "pediatría", "RCP"]
+    }
+  ],
+  "categories": [
+    {
+      "id": "diagnostico",
+      "name": "Diagnóstico",
+      "icon": "🔍"
+    },
+    {
+      "id": "tratamiento",
+      "name": "Tratamiento",
+      "icon": "💉"
+    },
+    {
+      "id": "valoracion",
+      "name": "Valoración",
+      "icon": "📋"
+    },
+    {
+      "id": "emergencias",
+      "name": "Emergencias",
+      "icon": "⚡"
+    },
+    {
+      "id": "neonatologia",
+      "name": "Neonatología",
+      "icon": "🍼"
+    }
+  ]
+}

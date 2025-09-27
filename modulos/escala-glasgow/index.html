@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala de Glasgow</title>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#2c3e50">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            position: relative;
+            background: #2c3e50;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .btn-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-size: 14px;
+        }
+
+        .btn-home:hover {
+            background: white;
+            color: #2c3e50;
+            transform: translateX(-5px);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 30px 20px;
+        }
+
+        .toggle-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            background: #f8f9ff;
+            border-radius: 50px;
+            padding: 5px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            background: transparent;
+            color: #667eea;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn.active {
+            background: #667eea;
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .help-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #e3f2fd;
+            color: #2196f3;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: help;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .help-icon:hover {
+            background: #2196f3;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            background: #2c3e50;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+            width: 280px;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 8px solid transparent;
+            border-top-color: #2c3e50;
+        }
+
+        .help-icon:hover .tooltip {
+            opacity: 1;
+        }
+
+        .response-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: #f8f9ff;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-item:hover {
+            border-color: #667eea;
+            background: #fff;
+            transform: translateX(5px);
+        }
+
+        .option-item.selected {
+            border-color: #667eea;
+            background: #e8f4f8;
+        }
+
+        .option-item input[type="radio"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .option-score {
+            margin-left: auto;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .option-item.selected .option-score {
+            background: #2c3e50;
+        }
+
+        .checkbox-section {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 30px;
+            color: white;
+            margin: 30px 0;
+            display: none;
+            animation: slideIn 0.4s ease;
+        }
+
+        .result-card.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .score-display {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .total-score {
+            font-size: 72px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .score-breakdown {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .interpretation {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .interpretation h3 {
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .interpretation p {
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .alert-box {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border: 2px solid #f44336;
+            color: #721c24;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            color: #856404;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border: 2px solid #17a2b8;
+            color: #0c5460;
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .btn-home {
+                position: static;
+                display: block;
+                margin-bottom: 15px;
+                width: fit-content;
+            }
+
+            .header {
+                padding-top: 20px;
+            }
+
+            .tooltip {
+                width: 220px;
+                font-size: 12px;
+            }
+
+            .total-score {
+                font-size: 56px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="btn-home" onclick="window.location.href='../../index.html'">
+                ← Inicio
+            </button>
+            <h1>🧠 Escala de Glasgow</h1>
+            <p>Evaluación del nivel de conciencia</p>
+        </div>
+
+        <div class="content">
+            <div class="toggle-container">
+                <button class="toggle-btn active" onclick="switchVersion('adult')">Adultos</button>
+                <button class="toggle-btn" onclick="switchVersion('pediatric')">Pediátrica (<2 años)</button>
+            </div>
+
+            <div class="checkbox-section">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="sedated" onchange="calculateGlasgow()">
+                    <label for="sedated">Paciente sedado/intubado (V y M no evaluables)</label>
+                </div>
+            </div>
+
+            <div id="scaleContent">
+                <!-- Se llena dinámicamente -->
+            </div>
+
+            <div class="result-card" id="resultCard">
+                <!-- Resultados dinámicos -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let glasgowData = {};
+        let currentVersion = 'adult';
+        let selectedScores = {
+            ocular: null,
+            verbal: null,
+            motor: null
+        };
+
+        async function loadGlasgowData() {
+            try {
+                const response = await fetch('glasgow_data.json');
+                glasgowData = await response.json();
+                renderScale();
+            } catch (error) {
+                console.error('Error al cargar datos:', error);
+            }
+        }
+
+        function switchVersion(version) {
+            currentVersion = version;
+            selectedScores = { ocular: null, verbal: null, motor: null };
+            
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderScale();
+            document.getElementById('resultCard').classList.remove('show');
+        }
+
+        function renderScale() {
+            const scale = glasgowData[currentVersion];
+            const content = document.getElementById('scaleContent');
+            
+            let html = '';
+            
+            ['ocular', 'verbal', 'motor'].forEach(category => {
+                const data = scale[category];
+                html += `
+                    <div class="section">
+                        <div class="section-header">
+                            <span class="section-title">${data.name}</span>
+                            <span class="help-icon">
+                                ?
+                                <div class="tooltip">${data.help}</div>
+                            </span>
+                        </div>
+                        <div class="response-options">
+                            ${data.options.map(opt => `
+                                <label class="option-item" id="option-${category}-${opt.score}">
+                                    <input type="radio" 
+                                           name="${category}" 
+                                           value="${opt.score}"
+                                           onchange="selectOption('${category}', ${opt.score})">
+                                    <span>${opt.description}</span>
+                                    <span class="option-score">${opt.score}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            content.innerHTML = html;
+        }
+
+        function selectOption(category, score) {
+            selectedScores[category] = score;
+            
+            document.querySelectorAll(`input[name="${category}"]`).forEach(input => {
+                input.parentElement.classList.remove('selected');
+            });
+            document.getElementById(`option-${category}-${score}`).classList.add('selected');
+            
+            calculateGlasgow();
+        }
+
+        function calculateGlasgow() {
+            const { ocular, verbal, motor } = selectedScores;
+            
+            if (ocular === null || verbal === null || motor === null) {
+                document.getElementById('resultCard').classList.remove('show');
+                return;
+            }
+
+            const isSedated = document.getElementById('sedated').checked;
+            const total = ocular + verbal + motor;
+            
+            // Determinar interpretación con textos generales (no solo TCE)
+            let interpretation = null;
+            if (total === 15) {
+                interpretation = {
+                    level: "Conciencia Normal",
+                    color: "#4caf50",
+                    description: "Estado de conciencia completamente normal",
+                    action: "Vigilancia clínica habitual"
+                };
+            } else if (total >= 13) {
+                interpretation = {
+                    level: "Alteración Leve",
+                    color: "#ffc107",
+                    description: "Alteración leve del estado de conciencia",
+                    action: "Observación estrecha, reevaluación frecuente cada 1-2 horas, investigar causa"
+                };
+            } else if (total >= 9) {
+                interpretation = {
+                    level: "Alteración Moderada",
+                    color: "#ff9800",
+                    description: "Alteración moderada del estado de conciencia",
+                    action: "Monitorización continua, estudios de imagen según contexto, manejo en área crítica, identificar y tratar causa subyacente"
+                };
+            } else {
+                interpretation = {
+                    level: "Alteración Severa",
+                    color: "#f44336",
+                    description: "Alteración severa del estado de conciencia - Estado crítico",
+                    action: "VÍA AÉREA DEFINITIVA (IOT), UCI, estudios urgentes según etiología, monitorización neurológica estricta"
+                };
+            }
+
+            // Generar alertas (generales, no solo TCE)
+            let alerts = '';
+            if (total <= 8) {
+                alerts += `<div class="alert-box alert-danger">🚨 CRÍTICO: Puntaje ≤8 indica alteración severa de conciencia - Asegurar vía aérea definitiva (intubación)</div>`;
+            } else if (total <= 12) {
+                alerts += `<div class="alert-box alert-warning">⚠️ ALERTA: Alteración moderada de conciencia - Requiere monitorización estrecha e investigación etiológica</div>`;
+            }
+
+            if (motor <= 3) {
+                alerts += `<div class="alert-box alert-warning">⚠️ Respuesta motora anormal - Indica lesión neurológica significativa</div>`;
+            }
+
+            if (isSedated) {
+                alerts += `<div class="alert-box alert-info">ℹ️ Paciente sedado/intubado - Puntaje verbal y motor no evaluables de forma precisa</div>`;
+            }
+
+            const resultHTML = `
+                <div class="score-display">
+                    <div class="total-score" style="color: ${interpretation.color}">${total}</div>
+                    <div class="score-breakdown">
+                        O: ${ocular} + V: ${verbal} + M: ${motor} = ${total}
+                    </div>
+                </div>
+                
+                <div class="interpretation" style="border-left: 5px solid ${interpretation.color}">
+                    <h3>${interpretation.level}</h3>
+                    <p><strong>Descripción:</strong> ${interpretation.description}</p>
+                    <p><strong>Conducta:</strong> ${interpretation.action}</p>
+                </div>
+
+                ${alerts}
+
+                <button class="reset-btn" onclick="resetGlasgow()">🔄 Nueva Evaluación</button>
+            `;
+
+            document.getElementById('resultCard').innerHTML = resultHTML;
+            document.getElementById('resultCard').classList.add('show');
+        }
+
+        function resetGlasgow() {
+            selectedScores = { ocular: null, verbal: null, motor: null };
+            document.getElementById('sedated').checked = false;
+            document.querySelectorAll('.option-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+            });
+            document.getElementById('resultCard').classList.remove('show');
+        }
+
+        window.addEventListener('DOMContentLoaded', loadGlasgowData);
+    </script>
+</body>
+</html>

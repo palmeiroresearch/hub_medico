@@ -1,0 +1,223 @@
+{
+  "categories": [
+    {
+      "id": "rcp",
+      "name": "RCP / Paro",
+      "icon": "🫀",
+      "color": "#f44336"
+    },
+    {
+      "id": "cardioversion",
+      "name": "Cardioversión",
+      "icon": "⚡",
+      "color": "#ff9800"
+    },
+    {
+      "id": "sedacion",
+      "name": "Sedación/IOT",
+      "icon": "💉",
+      "color": "#9c27b0"
+    },
+    {
+      "id": "crisis",
+      "name": "Crisis/Líquidos",
+      "icon": "🩸",
+      "color": "#2196f3"
+    }
+  ],
+  "medications": {
+    "epinefrina_iv": {
+      "name": "Epinefrina (Adrenalina) IV/IO",
+      "category": "rcp",
+      "dose": 0.01,
+      "unit": "mg/kg",
+      "maxDose": 1,
+      "route": "IV/IO",
+      "concentration": "1:10,000 (0.1 mg/ml)",
+      "interval": "Cada 3-5 minutos",
+      "notes": "Usar concentración 1:10,000. En paro cardíaco, administrar rápidamente seguido de bolo de SSN",
+      "preparation": "Diluir 1 mg (1 ml de 1:1,000) en 9 ml de SSN = 10 ml de 1:10,000"
+    },
+    "epinefrina_et": {
+      "name": "Epinefrina (Adrenalina) Endotraqueal",
+      "category": "rcp",
+      "dose": 0.1,
+      "unit": "mg/kg",
+      "maxDose": 2.5,
+      "route": "ET",
+      "concentration": "1:1,000 (1 mg/ml)",
+      "interval": "Cada 3-5 minutos",
+      "notes": "⚠️ Usar SOLO si no hay acceso IV/IO disponible. Dosis 10x mayor que IV",
+      "preparation": "Usar concentración 1:1,000 sin diluir. Administrar directamente al tubo + 5 ml SSN"
+    },
+    "amiodarona": {
+      "name": "Amiodarona",
+      "category": "rcp",
+      "dose": 5,
+      "unit": "mg/kg",
+      "maxDose": 300,
+      "route": "IV/IO",
+      "concentration": "50 mg/ml",
+      "interval": "Puede repetir hasta 15 mg/kg total",
+      "notes": "Para FV/TV sin pulso refractarias. Administrar en bolo rápido. Segunda dosis: 5 mg/kg adicional",
+      "preparation": "Puede diluirse en 20 ml de D5% para administración"
+    },
+    "atropina": {
+      "name": "Atropina",
+      "category": "rcp",
+      "dose": 0.02,
+      "unit": "mg/kg",
+      "minDose": 0.1,
+      "maxDose": 0.5,
+      "route": "IV/IO/ET",
+      "concentration": "0.1 mg/ml o 1 mg/ml",
+      "interval": "Puede repetir cada 3-5 min",
+      "notes": "⚠️ Dosis mínima 0.1 mg (evitar bradicardia paradójica). Máximo 0.5 mg niños, 1 mg adolescentes",
+      "preparation": "Dosis ET: 2-3 veces la dosis IV"
+    },
+    "cardioversion_sinc": {
+      "name": "Cardioversión Sincronizada",
+      "category": "cardioversion",
+      "dose": 0.5,
+      "doseMax": 1,
+      "unit": "J/kg",
+      "maxDose": 200,
+      "route": "Externo",
+      "interval": "Dosis subsecuente: 2 J/kg",
+      "notes": "Para taquicardia con pulso e inestabilidad hemodinámica. TSV, Flutter, FA con compromiso",
+      "preparation": "Sedar si está consciente. Sincronizar con onda R"
+    },
+    "desfibrilacion": {
+      "name": "Desfibrilación",
+      "category": "cardioversion",
+      "dose": 2,
+      "doseMax": 4,
+      "unit": "J/kg",
+      "maxDose": 200,
+      "route": "Externo",
+      "interval": "Dosis subsecuente: 4 J/kg (máx 200J)",
+      "notes": "🚨 Para FV/TV sin pulso. Primera dosis 2 J/kg, segunda y siguientes 4 J/kg. Máximo adulto 200J",
+      "preparation": "NO sincronizar. Asegurar que nadie toque al paciente"
+    },
+    "adenosina": {
+      "name": "Adenosina",
+      "category": "cardioversion",
+      "dose": 0.1,
+      "doseMax": 0.2,
+      "unit": "mg/kg",
+      "maxDose": 6,
+      "maxDoseSecond": 12,
+      "route": "IV rápido",
+      "interval": "Segunda dosis: 0.2 mg/kg (máx 12 mg)",
+      "notes": "Para TSV. Administrar bolo RÁPIDO (<2 seg) seguido de bolo de 5-10 ml SSN. Avisar: sensación de muerte inminente",
+      "preparation": "Tener segunda dosis lista. Monitorizar ECG continuo"
+    },
+    "ketamina": {
+      "name": "Ketamina",
+      "category": "sedacion",
+      "dose": 1,
+      "doseMax": 2,
+      "unit": "mg/kg",
+      "route": "IV",
+      "routeAlt": "4-5 mg/kg IM",
+      "concentration": "50 mg/ml",
+      "notes": "Sedación disociativa. Preserva reflejos protectores de vía aérea. Aumenta secreciones (pre-medicación con atropina)",
+      "preparation": "Dosis IV: 1-2 mg/kg lento. Dosis IM: 4-5 mg/kg"
+    },
+    "midazolam": {
+      "name": "Midazolam",
+      "category": "sedacion",
+      "dose": 0.1,
+      "doseMax": 0.2,
+      "unit": "mg/kg",
+      "maxDose": 10,
+      "route": "IV/IM/IN",
+      "concentration": "5 mg/ml",
+      "notes": "Benzodiacepina. Puede causar depresión respiratoria. Tener equipo de reanimación listo",
+      "preparation": "IV: 0.1-0.2 mg/kg. IM: 0.2-0.3 mg/kg. Intranasal: 0.3-0.5 mg/kg"
+    },
+    "succinilcolina": {
+      "name": "Succinilcolina",
+      "category": "sedacion",
+      "dose": 2,
+      "doseKids": 1,
+      "unit": "mg/kg",
+      "route": "IV",
+      "concentration": "20 mg/ml",
+      "notes": "⚠️ CONTRAINDICADO: Quemados >24h, trauma crush, enfermedad neuromuscular, hipertermia maligna familiar. Lactantes: 2 mg/kg, Niños: 1 mg/kg",
+      "preparation": "Pre-oxigenar 100%. Pre-medicación con atropina en <5 años"
+    },
+    "rocuronio": {
+      "name": "Rocuronio",
+      "category": "sedacion",
+      "dose": 1,
+      "unit": "mg/kg",
+      "route": "IV",
+      "concentration": "10 mg/ml",
+      "notes": "Relajante no despolarizante. Inicio: 60-90 seg. Duración: 30-45 min. Alternativa segura a succinilcolina",
+      "preparation": "Pre-oxigenar 100%. Tener plan de vía aérea"
+    },
+    "glucosa_10": {
+      "name": "Glucosa 10%",
+      "category": "crisis",
+      "dose": 2,
+      "doseMax": 5,
+      "unit": "ml/kg",
+      "route": "IV",
+      "notes": "Para hipoglicemia <60 mg/dl. Neonatos y lactantes: preferir glucosa 10%",
+      "preparation": "Bolo de 2-5 ml/kg seguido de infusión de mantenimiento"
+    },
+    "glucosa_50": {
+      "name": "Glucosa 50%",
+      "category": "crisis",
+      "dose": 1,
+      "unit": "ml/kg",
+      "maxDose": 50,
+      "route": "IV",
+      "notes": "Para hipoglicemia severa con alteración de conciencia. ⚠️ DILUIR 1:1 con agua o SSN = solución 25%",
+      "preparation": "1 ml/kg de solución al 50% equivale a 0.5 g/kg de glucosa. Siempre diluir para evitar flebitis"
+    },
+    "bicarbonato": {
+      "name": "Bicarbonato de Sodio 8.4%",
+      "category": "crisis",
+      "dose": 1,
+      "unit": "mEq/kg",
+      "route": "IV lento",
+      "concentration": "1 mEq/ml (8.4%)",
+      "notes": "Para acidosis metabólica severa, hiperpotasemia. Administrar LENTO (no más de 1 mEq/kg/min). Verificar ventilación adecuada",
+      "preparation": "Puede diluir 1:1 con agua estéril en neonatos"
+    },
+    "calcio": {
+      "name": "Gluconato de Calcio 10%",
+      "category": "crisis",
+      "dose": 0.5,
+      "doseMax": 1,
+      "unit": "ml/kg",
+      "maxDose": 20,
+      "route": "IV MUY lento",
+      "concentration": "100 mg/ml",
+      "notes": "⚠️ Para hipocalcemia sintomática, hiperpotasemia, hipermagnesemia, sobredosis de bloqueadores de calcio. Administrar en 5-10 minutos. NO dar IM (necrosis)",
+      "preparation": "Monitorizar FC. Bradicardia si administración rápida. Extravasación causa necrosis tisular"
+    },
+    "cristaloides": {
+      "name": "Cristaloides (SSN/Ringer Lactato)",
+      "category": "crisis",
+      "dose": 20,
+      "unit": "ml/kg",
+      "route": "IV/IO rápido",
+      "interval": "Repetir según respuesta",
+      "notes": "Para shock/hipoperfusión. Bolo rápido en <20 minutos. Reevaluar después de cada bolo. Máximo 60 ml/kg en primera hora",
+      "preparation": "SSN 0.9% o Ringer Lactato. Tibio en pacientes pequeños"
+    },
+    "sangre": {
+      "name": "Sangre (O negativo/Específico)",
+      "category": "crisis",
+      "dose": 10,
+      "doseMax": 20,
+      "unit": "ml/kg",
+      "route": "IV",
+      "notes": "Para shock hemorrágico. O negativo si emergencia extrema. Solicitar pruebas cruzadas de inmediato. Calentar a 37°C",
+      "preparation": "1 unidad pediátrica ≈ 250-300 ml. Transfundir en 2-4 horas si estable, rápido si shock"
+    }
+  }
+}

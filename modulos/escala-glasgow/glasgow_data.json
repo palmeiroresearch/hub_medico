@@ -1,0 +1,122 @@
+{
+  "adult": {
+    "name": "Escala de Glasgow - Adultos",
+    "ocular": {
+      "name": "Respuesta Ocular",
+      "help": "Observe la apertura ocular del paciente. Primero evalúe si abre los ojos espontáneamente. Si no, llámelo por su nombre (estímulo verbal). Si aún no responde, aplique estímulo doloroso (presión supraorbitaria o del trapecio).",
+      "options": [
+        {"score": 4, "description": "Apertura espontánea"},
+        {"score": 3, "description": "Al estímulo verbal"},
+        {"score": 2, "description": "Al estímulo doloroso"},
+        {"score": 1, "description": "Sin respuesta"}
+      ]
+    },
+    "verbal": {
+      "name": "Respuesta Verbal",
+      "help": "Evalúe la capacidad de comunicación del paciente. Pregunte: ¿Cómo se llama? ¿Dónde está? ¿Qué fecha es hoy? Observe si está orientado en persona, tiempo y espacio. Si no responde con palabras, evalúe si emite sonidos reconocibles.",
+      "options": [
+        {"score": 5, "description": "Orientado"},
+        {"score": 4, "description": "Confuso"},
+        {"score": 3, "description": "Palabras inapropiadas"},
+        {"score": 2, "description": "Sonidos incomprensibles"},
+        {"score": 1, "description": "Sin respuesta"}
+      ]
+    },
+    "motor": {
+      "name": "Respuesta Motora",
+      "help": "Evalúe la mejor respuesta motora. Pida al paciente que levante ambos brazos o apriete su mano (obedece órdenes). Si no obedece, aplique estímulo doloroso central (presión esternal o supraorbitaria). Observe: ¿Localiza el dolor llevando la mano al sitio? ¿Solo retira la extremidad? ¿Presenta flexión o extensión anormal?",
+      "options": [
+        {"score": 6, "description": "Obedece órdenes"},
+        {"score": 5, "description": "Localiza el dolor"},
+        {"score": 4, "description": "Retira al dolor"},
+        {"score": 3, "description": "Flexión anormal (decorticación)"},
+        {"score": 2, "description": "Extensión anormal (descerebración)"},
+        {"score": 1, "description": "Sin respuesta"}
+      ]
+    }
+  },
+  "pediatric": {
+    "name": "Escala de Glasgow - Pediátrica (<2 años)",
+    "ocular": {
+      "name": "Respuesta Ocular",
+      "help": "Observe la apertura ocular del lactante/niño. Evalúe si abre los ojos espontáneamente. Si no, intente con estímulos sonoros (palmada, voz fuerte). Si no responde, aplique estímulo doloroso suave.",
+      "options": [
+        {"score": 4, "description": "Apertura espontánea"},
+        {"score": 3, "description": "Al estímulo verbal/sonoro"},
+        {"score": 2, "description": "Al estímulo doloroso"},
+        {"score": 1, "description": "Sin respuesta"}
+      ]
+    },
+    "verbal": {
+      "name": "Respuesta Verbal",
+      "help": "En lactantes: evalúe el llanto y vocalización. Llanto fuerte y apropiado es normal. Llanto débil o gemidos indica alteración. En niños >1 año: evalúe palabras y orientación según edad. Si no habla aún, valore balbuceo y reconocimiento de padres.",
+      "options": [
+        {"score": 5, "description": "Llanto apropiado, sonríe, balbucea"},
+        {"score": 4, "description": "Irritable, llanto consolable"},
+        {"score": 3, "description": "Llanto al dolor solamente"},
+        {"score": 2, "description": "Gemidos al dolor"},
+        {"score": 1, "description": "Sin respuesta"}
+      ]
+    },
+    "motor": {
+      "name": "Respuesta Motora",
+      "help": "En lactantes: observe movimientos espontáneos normales de extremidades. Ofrezca un objeto llamativo y vea si lo alcanza (localiza). Si no responde, aplique estímulo doloroso suave y observe la reacción: ¿retira la extremidad? ¿presenta posturas anormales?",
+      "options": [
+        {"score": 6, "description": "Movimientos espontáneos normales"},
+        {"score": 5, "description": "Retira al tacto"},
+        {"score": 4, "description": "Retira al dolor"},
+        {"score": 3, "description": "Flexión anormal (decorticación)"},
+        {"score": 2, "description": "Extensión anormal (descerebración)"},
+        {"score": 1, "description": "Sin respuesta"}
+      ]
+    }
+  },
+  "interpretation": {
+    "15": {
+      "level": "Conciencia Normal",
+      "color": "#4caf50",
+      "description": "Estado de conciencia completamente normal",
+      "action": "Vigilancia clínica habitual"
+    },
+    "13-14": {
+      "level": "Alteración Leve",
+      "color": "#ffc107",
+      "description": "Alteración leve del estado de conciencia",
+      "action": "Observación estrecha, reevaluación frecuente cada 1-2 horas, investigar causa"
+    },
+    "9-12": {
+      "level": "Alteración Moderada",
+      "color": "#ff9800",
+      "description": "Alteración moderada del estado de conciencia",
+      "action": "Monitorización continua, estudios de imagen según contexto, manejo en área crítica, identificar y tratar causa subyacente"
+    },
+    "3-8": {
+      "level": "Alteración Severa",
+      "color": "#f44336",
+      "description": "Alteración severa del estado de conciencia - Estado crítico",
+      "action": "VÍA AÉREA DEFINITIVA (IOT), UCI, estudios urgentes según etiología, monitorización neurológica estricta"
+    }
+  },
+  "criticalAlerts": [
+    {
+      "condition": "score <= 8",
+      "message": "🚨 CRÍTICO: Puntaje ≤8 indica alteración severa de conciencia - Asegurar vía aérea definitiva (intubación)",
+      "type": "danger"
+    },
+    {
+      "condition": "score <= 12 && score > 8",
+      "message": "⚠️ ALERTA: Alteración moderada de conciencia - Requiere monitorización estrecha e investigación etiológica",
+      "type": "warning"
+    },
+    {
+      "condition": "verbal === 1 && sedated === false",
+      "message": "⚠️ Sin respuesta verbal - Descartar afasia, barrera idiomática o intubación",
+      "type": "info"
+    },
+    {
+      "condition": "motor <= 3",
+      "message": "⚠️ Respuesta motora anormal - Indica lesión neurológica significativa (cerebral, medular o SNP)",
+      "type": "warning"
+    }
+  ]
+}

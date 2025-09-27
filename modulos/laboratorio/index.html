@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interpretador de Laboratorio Clínico</title>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#2c3e50">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            position: relative;
+            background: #2c3e50;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .btn-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-size: 14px;
+        }
+
+        .btn-home:hover {
+            background: white;
+            color: #2c3e50;
+            transform: translateX(-5px);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 30px 20px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .age-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .age-input-group input {
+            flex: 2;
+        }
+
+        .age-input-group select {
+            flex: 1;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .btn-analyze {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-analyze:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .results {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .results.show {
+            display: block;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-card {
+            background: #f8f9ff;
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .result-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .value-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #ddd;
+        }
+
+        .value-item.normal {
+            border-left-color: #4caf50;
+        }
+
+        .value-item.high {
+            border-left-color: #ff9800;
+        }
+
+        .value-item.low {
+            border-left-color: #f44336;
+        }
+
+        .value-name {
+            font-weight: 500;
+        }
+
+        .value-result {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-badge.normal {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-badge.high {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .status-badge.low {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .interpretation {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .interpretation h3 {
+            color: #1565c0;
+            margin-bottom: 15px;
+        }
+
+        .etiology-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .etiology-box h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .etiology-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .etiology-list li {
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            background: #f5f5f5;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+        }
+
+        .clinical-pearls {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .clinical-pearls h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .pearl-item {
+            background: white;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-home {
+                position: static;
+                display: block;
+                margin-bottom: 15px;
+                width: fit-content;
+            }
+
+            .header {
+                padding-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="btn-home" onclick="window.location.href='../../index.html'">
+                ← Inicio
+            </button>
+            <h1>🔬 Interpretador de Laboratorio Clínico</h1>
+            <p>Hemograma completo con interpretación automatizada</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <div class="section-title">Datos del Paciente</div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Edad</label>
+                        <div class="age-input-group">
+                            <input type="number" id="age" placeholder="Ingrese edad" step="0.1" min="0">
+                            <select id="ageUnit">
+                                <option value="dias">Días</option>
+                                <option value="meses">Meses</option>
+                                <option value="años" selected>Años</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Sexo</label>
+                        <select id="sex">
+                            <option value="">Seleccione</option>
+                            <option value="m">Masculino</option>
+                            <option value="f">Femenino</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Contexto Clínico (opcional)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="menstruation">
+                            <label for="menstruation">Menstruación abundante</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="asthma">
+                            <label for="asthma">Crisis asmática/alérgica</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="steroids">
+                            <label for="steroids">Corticoides recientes</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dehydration">
+                            <label for="dehydration">Deshidratación clínica</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="malnutrition">
+                            <label for="malnutrition">Desnutrición conocida</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="exercise">
+                            <label for="exercise">Post-ejercicio intenso</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Serie Roja</div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Hemoglobina (g/dL)</label>
+                        <input type="number" id="hb" placeholder="Ej: 12.5" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>Hematocrito (%)</label>
+                        <input type="number" id="hto" placeholder="Ej: 38" step="0.1">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Serie Blanca</div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Leucocitos (células/mm³)</label>
+                        <input type="number" id="wbc" placeholder="Ej: 8000" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label>Neutrófilos (%)</label>
+                        <input type="number" id="neutro" placeholder="Ej: 60" step="0.1">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Linfocitos (%)</label>
+                        <input type="number" id="lymph" placeholder="Ej: 30" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>Monocitos (%)</label>
+                        <input type="number" id="mono" placeholder="Ej: 5" step="0.1">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Eosinófilos (%)</label>
+                        <input type="number" id="eosino" placeholder="Ej: 2" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>Basófilos (%)</label>
+                        <input type="number" id="baso" placeholder="Ej: 0.5" step="0.1">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Plaquetas y VSG</div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Plaquetas (células/mm³)</label>
+                        <input type="number" id="plt" placeholder="Ej: 250000" step="1000">
+                    </div>
+                    <div class="input-group">
+                        <label>VSG (mm/h)</label>
+                        <input type="number" id="vsg" placeholder="Ej: 10" step="1">
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-analyze" onclick="analyzeResults()">
+                🔬 Analizar Resultados
+            </button>
+
+            <div class="results" id="results">
+                <!-- Resultados se generan dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let labValues = {};
+
+        // Cargar valores de referencia
+        async function loadLabValues() {
+            try {
+                const response = await fetch('lab_values.json');
+                labValues = await response.json();
+                console.log('Valores de referencia cargados');
+            } catch (error) {
+                console.error('Error al cargar valores:', error);
+            }
+        }
+
+        // Convertir edad a meses
+        function ageToMonths(age, unit) {
+            if (unit === 'dias') return age / 30;
+            if (unit === 'meses') return age;
+            if (unit === 'años') return age * 12;
+            return 0;
+        }
+
+        // Determinar grupo etario
+        function getAgeGroup(ageInMonths, sex) {
+            if (ageInMonths <= 0.93) return 'neonatos';
+            if (ageInMonths <= 6) return 'lactante_menor';
+            if (ageInMonths <= 12) return 'lactante_mayor';
+            if (ageInMonths <= 60) return 'preescolares';
+            if (ageInMonths <= 144) return 'escolares';
+            if (ageInMonths <= 216) return sex === 'm' ? 'adolescente_m' : 'adolescente_f';
+            return sex === 'm' ? 'adulto_m' : 'adulto_f';
+        }
+
+        // Evaluar un valor
+        function evaluateValue(value, paramName, ageGroup) {
+            const ref = labValues[paramName][ageGroup];
+            if (!ref || value === '' || value === null) return null;
+            
+            const numValue = parseFloat(value);
+            if (numValue < ref.min) return 'low';
+            if (numValue > ref.max) return 'high';
+            return 'normal';
+        }
+
+        // Analizar resultados
+        function analyzeResults() {
+            const age = parseFloat(document.getElementById('age').value);
+            const ageUnit = document.getElementById('ageUnit').value;
+            const sex = document.getElementById('sex').value;
+
+            if (!age || !sex) {
+                alert('Por favor ingrese edad y sexo del paciente');
+                return;
+            }
+
+            const ageInMonths = ageToMonths(age, ageUnit);
+            const ageGroup = getAgeGroup(ageInMonths, sex);
+
+            const values = {
+                hemoglobina: document.getElementById('hb').value,
+                hematocrito: document.getElementById('hto').value,
+                leucocitos: document.getElementById('wbc').value,
+                neutrofilos: document.getElementById('neutro').value,
+                linfocitos: document.getElementById('lymph').value,
+                monocitos: document.getElementById('mono').value,
+                eosinofilos: document.getElementById('eosino').value,
+                basofilos: document.getElementById('baso').value,
+                plaquetas: document.getElementById('plt').value,
+                vsg: document.getElementById('vsg').value
+            };
+
+            const context = {
+                menstruation: document.getElementById('menstruation').checked,
+                asthma: document.getElementById('asthma').checked,
+                steroids: document.getElementById('steroids').checked,
+                dehydration: document.getElementById('dehydration').checked,
+                malnutrition: document.getElementById('malnutrition').checked,
+                exercise: document.getElementById('exercise').checked
+            };
+
+            const evaluations = {};
+            for (let param in values) {
+                if (values[param]) {
+                    evaluations[param] = evaluateValue(values[param], param, ageGroup);
+                }
+            }
+
+            displayResults(values, evaluations, ageGroup, context);
+        }
+
+        function displayResults(values, evaluations, ageGroup, context) {
+            const resultsDiv = document.getElementById('results');
+            
+            let valuesHTML = '<div class="result-card"><h3>📊 Valores del Hemograma</h3>';
+            
+            const paramNames = {
+                hemoglobina: 'Hemoglobina',
+                hematocrito: 'Hematocrito',
+                leucocitos: 'Leucocitos',
+                neutrofilos: 'Neutrófilos',
+                linfocitos: 'Linfocitos',
+                monocitos: 'Monocitos',
+                eosinofilos: 'Eosinófilos',
+                basofilos: 'Basófilos',
+                plaquetas: 'Plaquetas',
+                vsg: 'VSG'
+            };
+
+            for (let param in evaluations) {
+                const status = evaluations[param];
+                const statusText = status === 'normal' ? '✓ Normal' : 
+                                 status === 'high' ? '↑ Elevado' : '↓ Bajo';
+                const ref = labValues[param][ageGroup];
+                
+                valuesHTML += `
+                    <div class="value-item ${status}">
+                        <span class="value-name">${paramNames[param]}</span>
+                        <div class="value-result">
+                            <strong>${values[param]} ${labValues[param].unit}</strong>
+                            <span class="status-badge ${status}">${statusText}</span>
+                            <small style="color: #666;">(${ref.min}-${ref.max})</small>
+                        </div>
+                    </div>
+                `;
+            }
+            valuesHTML += '</div>';
+
+            const interpretation = generateInterpretation(evaluations, context, values);
+            
+            resultsDiv.innerHTML = valuesHTML + interpretation;
+            resultsDiv.classList.add('show');
+        }
+
+        function generateInterpretation(evals, context, values) {
+            let html = '<div class="interpretation"><h3>🔍 Interpretación Clínica</h3>';
+            let etiologies = [];
+            let pearls = [];
+
+            if (evals.hemoglobina === 'low' || evals.hematocrito === 'low') {
+                html += '<p><strong>⚠️ Anemia presente</strong></p>';
+                etiologies.push('Anemia ferropénica (más común en pediatría)');
+                etiologies.push('Anemia por enfermedad crónica');
+                etiologies.push('Pérdida sanguínea aguda o crónica');
+                
+                if (context.menstruation) {
+                    pearls.push('💡 Menstruación abundante puede explicar anemia en adolescentes');
+                }
+                if (context.malnutrition) {
+                    pearls.push('💡 Desnutrición puede enmascarar o causar anemia');
+                }
+            }
+
+            if (evals.hemoglobina === 'high' || evals.hematocrito === 'high') {
+                html += '<p><strong>⚠️ Policitemia/Hemoconcentración</strong></p>';
+                if (context.dehydration) {
+                    pearls.push('💡 Deshidratación causa hemoconcentración (Hb/Hto falsamente elevados)');
+                    etiologies.push('Hemoconcentración por deshidratación');
+                } else {
+                    etiologies.push('Policitemia vera (raro en pediatría)');
+                    etiologies.push('Hipoxia crónica (cardiopatía, altura)');
+                }
+            }
+
+            if (evals.leucocitos === 'high') {
+                html += '<p><strong>⚠️ Leucocitosis presente</strong></p>';
+                
+                if (evals.neutrofilos === 'high') {
+                    html += '<p>→ Con predominio de <strong>neutrófilos</strong></p>';
+                    etiologies.push('🦠 Infección bacteriana aguda (muy probable)');
+                    etiologies.push('Inflamación/estrés quirúrgico');
+                    
+                    if (context.steroids) {
+                        pearls.push('💡 Corticoides causan leucocitosis con neutrofilia');
+                    }
+                    if (context.exercise) {
+                        pearls.push('💡 Ejercicio intenso puede causar leucocitosis transitoria');
+                    }
+                }
+                
+                if (evals.linfocitos === 'high') {
+                    html += '<p>→ Con predominio de <strong>linfocitos</strong></p>';
+                    etiologies.push('🦠 Infección viral (mononucleosis, CMV, VEB)');
+                    etiologies.push('Tos ferina (en lactantes)');
+                }
+
+                if (evals.eosinofilos === 'high') {
+                    const eosinoValue = parseFloat(values.eosinofilos);
+                    html += '<p>→ Con <strong>eosinofilia</strong></p>';
+                    
+                    if (eosinoValue > 15) {
+                        etiologies.push('🪱 Parasitosis (muy probable - eosinofilia severa)');
+                    } else if (eosinoValue > 5) {
+                        if (context.asthma) {
+                            etiologies.push('🫁 Asma/Atopia (eosinofilia moderada)');
+                            pearls.push('💡 Eosinofilia leve-moderada común en pacientes atópicos');
+                        }
+                        etiologies.push('🪱 Parasitosis (considerar)');
+                        etiologies.push('Reacción alérgica/medicamentosa');
+                    }
+                    
+                    if (context.steroids) {
+                        pearls.push('⚠️ Corticoides suprimen eosinófilos - NO descarta parasitosis');
+                    }
+                }
+            }
+
+            if (evals.leucocitos === 'low') {
+                html += '<p><strong>⚠️ Leucopenia presente</strong></p>';
+                etiologies.push('🦠 Infección viral severa (dengue, influenza)');
+                etiologies.push('Infección bacteriana abrumadora (sepsis)');
+                etiologies.push('Patología medular (raro)');
+            }
+
+            if (evals.plaquetas === 'low') {
+                html += '<p><strong>⚠️ Trombocitopenia</strong></p>';
+                etiologies.push('Púrpura trombocitopénica inmune (PTI)');
+                etiologies.push('Infección viral (dengue, VEB)');
+                etiologies.push('Hiperesplenismo');
+            }
+
+            if (evals.plaquetas === 'high') {
+                html += '<p><strong>⚠️ Trombocitosis</strong></p>';
+                etiologies.push('Trombocitosis reactiva (infección, inflamación)');
+                etiologies.push('Ferropenia (asociada)');
+            }
+
+            if (evals.vsg === 'high') {
+                html += '<p><strong>⚠️ VSG elevada</strong></p>';
+                if (parseFloat(values.vsg) > 50) {
+                    etiologies.push('Proceso inflamatorio severo (infección grave, autoinmune)');
+                } else {
+                    etiologies.push('Proceso inflamatorio/infeccioso moderado');
+                }
+            }
+
+            if (etiologies.length > 0) {
+                html += '<div class="etiology-box"><h4>🎯 Posibles Etiologías:</h4>';
+                html += '<ul class="etiology-list">';
+                etiologies.forEach(e => html += `<li>${e}</li>`);
+                html += '</ul></div>';
+            }
+
+            html += '</div>';
+
+            if (pearls.length > 0) {
+                html += '<div class="clinical-pearls"><h3>💎 Perlas Clínicas</h3>';
+                pearls.forEach(p => html += `<div class="pearl-item">${p}</div>`);
+                html += '</div>';
+            }
+
+            return html;
+        }
+
+        window.addEventListener('DOMContentLoaded', loadLabValues);
+    </script>
+</body>
+</html>

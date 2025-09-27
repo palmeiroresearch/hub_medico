@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dosis de Reanimación Pediátrica</title>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#2c3e50">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f44336 0%, #e91e63 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            position: relative;
+            background: #d32f2f;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .btn-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-size: 14px;
+        }
+
+        .btn-home:hover {
+            background: white;
+            color: #d32f2f;
+            transform: translateX(-5px);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 30px 20px;
+        }
+
+        .weight-section {
+            background: linear-gradient(135deg, #f44336, #e91e63);
+            border-radius: 20px;
+            padding: 25px;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .weight-input-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .weight-input-group label {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .weight-input-group input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            background: rgba(255,255,255,0.9);
+        }
+
+        .weight-input-group span {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .alert-weight {
+            background: rgba(255,255,255,0.2);
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .alert-weight.show {
+            display: block;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .category-btn {
+            padding: 20px;
+            border: 3px solid #e1e8ed;
+            border-radius: 15px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .category-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .category-btn.active {
+            border-color: var(--category-color);
+            background: var(--category-color);
+            color: white;
+        }
+
+        .category-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .category-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .medications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .med-card {
+            background: #f8f9ff;
+            border: 2px solid #e1e8ed;
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--category-color);
+        }
+
+        .med-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+        .med-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .med-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .med-route {
+            background: var(--category-color);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .dose-display {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .dose-main {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1b5e20;
+            margin-bottom: 8px;
+        }
+
+        .dose-details {
+            font-size: 14px;
+            color: #2e7d32;
+            line-height: 1.6;
+        }
+
+        .med-info {
+            display: grid;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #666;
+            min-width: 100px;
+        }
+
+        .info-value {
+            color: #2c3e50;
+        }
+
+        .med-notes {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-size: 14px;
+            color: #856404;
+        }
+
+        .med-preparation {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-size: 14px;
+            color: #1565c0;
+        }
+
+        .no-weight {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .no-weight-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .btn-home {
+                position: static;
+                display: block;
+                margin-bottom: 15px;
+                width: fit-content;
+            }
+
+            .header {
+                padding-top: 20px;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="btn-home" onclick="window.location.href='../../index.html'">
+                ← Inicio
+            </button>
+            <h1>🚨 Dosis de Reanimación Pediátrica</h1>
+            <p>Cálculo rápido para emergencias</p>
+        </div>
+
+        <div class="content">
+            <div class="weight-section">
+                <div class="weight-input-group">
+                    <label>PESO:</label>
+                    <input type="number" id="weightInput" placeholder="0" step="0.1" min="0.5" max="150">
+                    <span>kg</span>
+                </div>
+                <div class="alert-weight" id="alertWeight"></div>
+            </div>
+
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Se llena dinámicamente -->
+            </div>
+
+            <div id="medicationsContainer">
+                <div class="no-weight">
+                    <div class="no-weight-icon">⚕️</div>
+                    <p><strong>Ingrese el peso del paciente</strong></p>
+                    <p>para calcular las dosis de emergencia</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let reanimacionData = {};
+        let currentWeight = null;
+        let selectedCategory = 'all';
+
+        async function loadData() {
+            try {
+                const response = await fetch('reanimacion_data.json');
+                reanimacionData = await response.json();
+                renderCategories();
+            } catch (error) {
+                console.error('Error al cargar datos:', error);
+            }
+        }
+
+        function renderCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            
+            let html = `
+                <div class="category-btn active" style="--category-color: #667eea" onclick="filterCategory('all')">
+                    <div class="category-icon">📚</div>
+                    <div class="category-name">Todos</div>
+                </div>
+            `;
+            
+            reanimacionData.categories.forEach(cat => {
+                html += `
+                    <div class="category-btn" style="--category-color: ${cat.color}" onclick="filterCategory('${cat.id}', '${cat.color}')">
+                        <div class="category-icon">${cat.icon}</div>
+                        <div class="category-name">${cat.name}</div>
+                    </div>
+                `;
+            });
+            
+            grid.innerHTML = html;
+        }
+
+        function filterCategory(categoryId, color = '#667eea') {
+            selectedCategory = categoryId;
+            
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.closest('.category-btn').classList.add('active');
+            
+            if (currentWeight) {
+                renderMedications();
+            }
+        }
+
+        document.getElementById('weightInput').addEventListener('input', function() {
+            const weight = parseFloat(this.value);
+            const alertDiv = document.getElementById('alertWeight');
+            
+            if (!weight || weight <= 0) {
+                currentWeight = null;
+                document.getElementById('medicationsContainer').innerHTML = `
+                    <div class="no-weight">
+                        <div class="no-weight-icon">⚕️</div>
+                        <p><strong>Ingrese el peso del paciente</strong></p>
+                        <p>para calcular las dosis de emergencia</p>
+                    </div>
+                `;
+                alertDiv.classList.remove('show');
+                return;
+            }
+            
+            currentWeight = weight;
+            
+            // Alertas según peso
+            if (weight < 3) {
+                alertDiv.innerHTML = '⚠️ Peso neonatal - Usar dosis con precaución extrema';
+                alertDiv.classList.add('show');
+            } else if (weight > 50) {
+                alertDiv.innerHTML = 'ℹ️ Peso >50 kg - Considerar dosis de adulto según medicamento';
+                alertDiv.classList.add('show');
+            } else {
+                alertDiv.classList.remove('show');
+            }
+            
+            renderMedications();
+        });
+
+        function renderMedications() {
+            const container = document.getElementById('medicationsContainer');
+            const medications = reanimacionData.medications;
+            
+            let filteredMeds = Object.entries(medications);
+            if (selectedCategory !== 'all') {
+                filteredMeds = filteredMeds.filter(([key, med]) => med.category === selectedCategory);
+            }
+            
+            if (filteredMeds.length === 0) {
+                container.innerHTML = '<div class="no-weight"><p>No hay medicamentos en esta categoría</p></div>';
+                return;
+            }
+            
+            let html = '<div class="medications-list">';
+            
+            filteredMeds.forEach(([key, med]) => {
+                const categoryColor = reanimacionData.categories.find(c => c.id === med.category)?.color || '#667eea';
+                
+                // Calcular dosis
+                let doseCalc = calculateDose(med, currentWeight);
+                
+                html += `
+                    <div class="med-card" style="--category-color: ${categoryColor}">
+                        <div class="med-header">
+                            <div class="med-name">${med.name}</div>
+                            <div class="med-route">${med.route}</div>
+                        </div>
+                        
+                        ${doseCalc}
+                        
+                        <div class="med-info">
+                            ${med.concentration ? `
+                                <div class="info-row">
+                                    <span class="info-label">Concentración:</span>
+                                    <span class="info-value">${med.concentration}</span>
+                                </div>
+                            ` : ''}
+                            ${med.interval ? `
+                                <div class="info-row">
+                                    <span class="info-label">Intervalo:</span>
+                                    <span class="info-value">${med.interval}</span>
+                                </div>
+                            ` : ''}
+                            ${med.routeAlt ? `
+                                <div class="info-row">
+                                    <span class="info-label">Vía alternativa:</span>
+                                    <span class="info-value">${med.routeAlt}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                        
+                        ${med.notes ? `<div class="med-notes">📝 ${med.notes}</div>` : ''}
+                        ${med.preparation ? `<div class="med-preparation">🧪 ${med.preparation}</div>` : ''}
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function calculateDose(med, weight) {
+            let html = '';
+            
+            // Medicamentos especiales
+            if (med.name.includes('Cardioversión') || med.name.includes('Desfibrilación')) {
+                const dose1 = (med.dose * weight).toFixed(1);
+                const dose2 = med.doseMax ? (med.doseMax * weight).toFixed(1) : dose1;
+                const maxDose = med.maxDose || 200;
+                
+                const finalDose1 = Math.min(dose1, maxDose);
+                const finalDose2 = Math.min(dose2, maxDose);
+                
+                html = `
+                    <div class="dose-display">
+                        <div class="dose-main">Primera: ${finalDose1} J</div>
+                        ${med.doseMax ? `<div class="dose-details">Subsecuente: ${finalDose2} J (máx ${maxDose} J)</div>` : ''}
+                        <div class="dose-details">Cálculo: ${med.dose}${med.doseMax ? `-${med.doseMax}` : ''} J/kg × ${weight} kg</div>
+                    </div>
+                `;
+            } else if (med.unit === 'ml/kg') {
+                // Líquidos y glucosa
+                const doseMin = (med.dose * weight).toFixed(1);
+                const doseMax = med.doseMax ? (med.doseMax * weight).toFixed(1) : doseMin;
+                
+                html = `
+                    <div class="dose-display">
+                        <div class="dose-main">${doseMin}${med.doseMax ? ` - ${doseMax}` : ''} ml</div>
+                        <div class="dose-details">Cálculo: ${med.dose}${med.doseMax ? `-${med.doseMax}` : ''} ml/kg × ${weight} kg</div>
+                    </div>
+                `;
+            } else {
+                // Medicamentos normales
+                let dose = med.dose * weight;
+                
+                // Aplicar dosis mínima si existe
+                if (med.minDose && dose < med.minDose) {
+                    dose = med.minDose;
+                }
+                
+                // Aplicar dosis máxima si existe
+                if (med.maxDose && dose > med.maxDose) {
+                    dose = med.maxDose;
+                }
+                
+                // Dosis especiales por edad
+                if (med.name.includes('Succinilcolina')) {
+                    dose = weight < 10 ? med.dose * weight : med.doseKids * weight;
+                }
+                
+                // Adenosina con dos dosis
+                if (med.name.includes('Adenosina')) {
+                    const dose1 = Math.min(med.dose * weight, med.maxDose);
+                    const dose2 = Math.min(med.doseMax * weight, med.maxDoseSecond);
+                    
+                    html = `
+                        <div class="dose-display">
+                            <div class="dose-main">Primera dosis: ${dose1.toFixed(2)} mg</div>
+                            <div class="dose-details">Segunda dosis: ${dose2.toFixed(2)} mg (si no responde)</div>
+                            <div class="dose-details">Cálculo: ${med.dose} mg/kg × ${weight} kg (máx ${med.maxDose} mg) / ${med.doseMax} mg/kg (máx ${med.maxDoseSecond} mg)</div>
+                        </div>
+                    `;
+                } else {
+                    html = `
+                        <div class="dose-display">
+                            <div class="dose-main">${dose.toFixed(2)} ${med.unit}</div>
+                            <div class="dose-details">Cálculo: ${med.dose} ${med.unit} × ${weight} kg${med.maxDose && dose === med.maxDose ? ` (máx ${med.maxDose} ${med.unit})` : ''}${med.minDose && dose === med.minDose ? ` (mín ${med.minDose} ${med.unit})` : ''}</div>
+                        </div>
+                    `;
+                }
+            }
+            
+            return html;
+        }
+
+        window.addEventListener('DOMContentLoaded', loadData);
+    </script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub Médico - Herramientas Clínicas</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c3e50">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            position: relative;
+            animation: slideDown 0.6s ease;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            transform: translateY(-2px);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            color: #667eea;
+        }
+
+        .categories {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            animation: fadeIn 1s ease;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--card-color);
+            transition: height 0.3s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .module-card:hover::before {
+            height: 100%;
+            opacity: 0.1;
+        }
+
+        .module-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .module-card:hover .module-icon {
+            animation: bounce 0.5s;
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .module-description {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .module-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 4px 12px;
+            background: #f7fafc;
+            color: #4a5568;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .module-card.hidden {
+            display: none;
+        }
+
+        .no-results {
+            text-align: center;
+            color: white;
+            font-size: 18px;
+            padding: 40px;
+            display: none;
+        }
+
+        .no-results.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Hub Médico</h1>
+            <p>Herramientas clínicas para práctica profesional</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalModules">0</div>
+                <div class="stat-label">Módulos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalCategories">0</div>
+                <div class="stat-label">Categorías</div>
+            </div>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar herramienta médica...">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <div class="categories" id="categoriesContainer">
+            <button class="category-btn active" data-category="all" onclick="filterByCategory('all')">
+                📚 Todos
+            </button>
+        </div>
+
+        <div class="modules-grid" id="modulesGrid">
+            <!-- Los módulos se cargan dinámicamente -->
+        </div>
+
+        <div class="no-results" id="noResults">
+            No se encontraron módulos que coincidan con tu búsqueda
+        </div>
+    </div>
+
+    <script>
+        let modulesData = {};
+        let currentCategory = 'all';
+
+        // Cargar configuración de módulos
+        async function loadModules() {
+            try {
+                const response = await fetch('modules.json');
+                modulesData = await response.json();
+                
+                // Actualizar estadísticas
+                document.getElementById('totalModules').textContent = modulesData.modules.length;
+                document.getElementById('totalCategories').textContent = modulesData.categories.length;
+                
+                // Renderizar categorías
+                renderCategories();
+                
+                // Renderizar módulos
+                renderModules();
+            } catch (error) {
+                console.error('Error al cargar módulos:', error);
+            }
+        }
+
+        // Renderizar categorías
+        function renderCategories() {
+            const container = document.getElementById('categoriesContainer');
+            
+            modulesData.categories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = 'category-btn';
+                btn.setAttribute('data-category', cat.id);
+                btn.innerHTML = `${cat.icon} ${cat.name}`;
+                btn.onclick = () => filterByCategory(cat.id);
+                container.appendChild(btn);
+            });
+        }
+
+        // Renderizar módulos
+        function renderModules(filter = '') {
+            const container = document.getElementById('modulesGrid');
+            container.innerHTML = '';
+            
+            let filteredModules = modulesData.modules;
+            
+            // Filtrar por categoría
+            if (currentCategory !== 'all') {
+                filteredModules = filteredModules.filter(m => m.category === currentCategory);
+            }
+            
+            // Filtrar por búsqueda
+            if (filter) {
+                filteredModules = filteredModules.filter(m => 
+                    m.name.toLowerCase().includes(filter.toLowerCase()) ||
+                    m.description.toLowerCase().includes(filter.toLowerCase()) ||
+                    m.tags.some(tag => tag.toLowerCase().includes(filter.toLowerCase()))
+                );
+            }
+            
+            // Mostrar "no resultados" si no hay módulos
+            if (filteredModules.length === 0) {
+                document.getElementById('noResults').classList.add('show');
+            } else {
+                document.getElementById('noResults').classList.remove('show');
+            }
+            
+            // Crear tarjetas de módulos
+            filteredModules.forEach(module => {
+                const card = document.createElement('div');
+                card.className = 'module-card';
+                card.style.setProperty('--card-color', module.color);
+                card.onclick = () => openModule(module.path);
+                
+                card.innerHTML = `
+                    <div class="module-icon">${module.icon}</div>
+                    <div class="module-title">${module.name}</div>
+                    <div class="module-description">${module.description}</div>
+                    <div class="module-tags">
+                        ${module.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Filtrar por categoría
+        function filterByCategory(categoryId) {
+            currentCategory = categoryId;
+            
+            // Actualizar botones activos
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-category') === categoryId) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Renderizar módulos filtrados
+            const searchValue = document.getElementById('searchInput').value;
+            renderModules(searchValue);
+        }
+
+        // Abrir módulo
+        function openModule(path) {
+            window.location.href = path;
+        }
+
+        // Búsqueda en tiempo real
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderModules(e.target.value);
+        });
+
+        // Inicializar
+        window.addEventListener('DOMContentLoaded', loadModules);
+
+        // Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(reg => console.log('Service Worker registrado'))
+                    .catch(err => console.log('Error:', err));
+            });
+        }
+    </script>
+</body>
+</html>
